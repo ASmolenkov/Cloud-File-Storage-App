@@ -3,8 +3,7 @@ package io.github.asmolenkov.cloudfilestorage.service;
 import io.github.asmolenkov.cloudfilestorage.dto.request.RegisterRequest;
 import io.github.asmolenkov.cloudfilestorage.dto.response.AuthResponse;
 import io.github.asmolenkov.cloudfilestorage.enums.RoleName;
-import io.github.asmolenkov.cloudfilestorage.exception.RoleNotFoundException;
-import io.github.asmolenkov.cloudfilestorage.exception.UserExistsException;
+import io.github.asmolenkov.cloudfilestorage.exception.*;
 import io.github.asmolenkov.cloudfilestorage.model.Role;
 import io.github.asmolenkov.cloudfilestorage.model.User;
 import io.github.asmolenkov.cloudfilestorage.repository.RoleRepository;
@@ -14,6 +13,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+
 
 @Slf4j
 @Service
@@ -40,4 +41,5 @@ public class AuthService {
         log.info("User {} has been registered successfully", registerRequest.getUsername());
         return new AuthResponse(registerRequest.getUsername());
     }
+
 }

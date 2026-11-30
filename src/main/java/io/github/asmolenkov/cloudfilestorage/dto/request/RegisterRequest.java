@@ -12,10 +12,10 @@ import lombok.NoArgsConstructor;
 public class RegisterRequest {
 
     @NotBlank(message = "Username cannot be empty")
-    @Size(min = 2, max = 128, message = "Username must be between 2 and 128 characters long")
+    @Size(min = 7, max = 20, message = "Username must be between 5 and 20 characters long")
     private String username;
 
     @NotBlank(message = "The password cannot be empty")
-    @Size(min = 6, max = 100, message = "Password length from 6 to 100 characters")
+    @Size(min = 7, max = 20, message = "Password length from 5 to 20 characters")
     private String password;
 }
