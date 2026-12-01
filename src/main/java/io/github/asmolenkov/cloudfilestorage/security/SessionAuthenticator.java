@@ -21,6 +21,7 @@ public class SessionAuthenticator {
 
     public void authenticate(String username, String password, HttpServletRequest request,
                              HttpServletResponse response) {
+
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
 
         SecurityContext context = SecurityContextHolder.createEmptyContext();

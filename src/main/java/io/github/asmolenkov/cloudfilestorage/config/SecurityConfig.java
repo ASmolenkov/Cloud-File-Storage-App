@@ -15,6 +15,7 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -39,11 +40,15 @@ public class SecurityConfig {
                                        .permitAll()
                                        .anyRequest()
                                        .authenticated())
+                .sessionManagement(session -> {session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED);})
+                   .securityContext(
+                           securityContext -> securityContext.securityContextRepository(securityContextRepository()))
                    .exceptionHandling(exception -> exception.authenticationEntryPoint(jsonAuthenticationEntryPoint))
                    .logout(logout -> logout.logoutUrl("/api/auth/sign-out")
                                            .invalidateHttpSession(true)
                                            .deleteCookies("JSESSIONID")
-                           .logoutSuccessHandler((req, res, auth) -> res.setStatus(HttpServletResponse.SC_NO_CONTENT)))
+                                           .logoutSuccessHandler((req, res, auth) -> res.setStatus(
+                                                   HttpServletResponse.SC_NO_CONTENT)))
                    .requestCache(requestCache -> requestCache.requestCache(new NullRequestCache()))
                    .csrf(AbstractHttpConfigurer::disable)
                    .build();
